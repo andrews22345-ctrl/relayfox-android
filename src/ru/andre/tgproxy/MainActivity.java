@@ -56,19 +56,30 @@ public final class MainActivity extends Activity {
   public void draw(Canvas c){Rect b=getBounds();float side=Math.min(b.width(),b.height())*.88f,cx=b.exactCenterX(),cy=b.exactCenterY();RectF target=new RectF(cx-side/2,cy-side/2,cx+side/2,cy+side/2);Path circle=new Path();circle.addCircle(cx,cy,side/2,Path.Direction.CW);c.save();c.clipPath(circle);c.drawBitmap(image,source,target,paint);c.restore();}
   public void setAlpha(int a){paint.setAlpha(a);invalidateSelf();}public void setColorFilter(ColorFilter f){paint.setColorFilter(f);invalidateSelf();}public int getOpacity(){return PixelFormat.TRANSLUCENT;}
  }
- final class ReferenceTelegramButton extends View{
-  final Bitmap image=BitmapFactory.decodeResource(getResources(),R.drawable.telegram_reference);
-  // Use the approved artwork directly, keeping its aspect ratio and original lettering.
-  final Rect source=new Rect(0,39,414,104);final Paint paint=new Paint(3);
-  ReferenceTelegramButton(){super(MainActivity.this);}
-  protected void onDraw(Canvas c){super.onDraw(c);float scale=Math.min(getWidth()/(float)source.width(),getHeight()/(float)source.height()),w=source.width()*scale,h=source.height()*scale;RectF dst=new RectF((getWidth()-w)/2,(getHeight()-h)/2,(getWidth()+w)/2,(getHeight()+h)/2);c.drawBitmap(image,source,dst,paint);}
+ // Keep the approved capsule artwork, but draw foreground at screen resolution.
+ // Only blank background strips are stretched; no bitmap lettering is magnified.
+ abstract class SharpReferenceButton extends View{
+  final Bitmap image;Bitmap background;final int cropTop,artWidth,artHeight;final String label;final boolean telegram;
+  final Paint bitmapPaint=new Paint(3),ink=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.SUBPIXEL_TEXT_FLAG);
+  SharpReferenceButton(int resource,int top,int width,int height,String title,boolean isTelegram){super(MainActivity.this);image=BitmapFactory.decodeResource(getResources(),resource);cropTop=top;artWidth=width;artHeight=height;label=title;telegram=isTelegram;ink.setColor(0xff3fddba);ink.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));background=Bitmap.createBitmap(artWidth,artHeight,Bitmap.Config.ARGB_8888);Canvas surface=new Canvas(background);strip(surface,0,68,0,68);strip(surface,artWidth-68,artWidth,artWidth-68,artWidth);Paint fill=new Paint();for(int y=0;y<artHeight;y++){fill.setShader(new LinearGradient(68,0,artWidth-68,0,image.getPixel(68,cropTop+y),image.getPixel(artWidth-69,cropTop+y),Shader.TileMode.CLAMP));surface.drawRect(68,y,artWidth-68,y+1,fill);}}
+  void strip(Canvas c,int left,int right,float dstLeft,float dstRight){c.drawBitmap(image,new Rect(left,cropTop,right,cropTop+artHeight),new RectF(dstLeft,0,dstRight,artHeight),bitmapPaint);}
+  protected void onDraw(Canvas c){super.onDraw(c);float scale=Math.min(getWidth()/(float)artWidth,getHeight()/(float)artHeight);c.save();c.translate((getWidth()-artWidth*scale)/2,(getHeight()-artHeight*scale)/2);c.scale(scale,scale);
+   // Preserve the original end caps, bevel, shadows and vertical face gradient.
+   c.drawBitmap(background,0,0,bitmapPaint);
+   ink.setStyle(Paint.Style.FILL);ink.setTextSize(20);float icon=22,gap=13,total=icon+gap+ink.measureText(label),left=(artWidth-total)/2,cy=telegram?28:24;
+   Paint.FontMetrics fm=ink.getFontMetrics();c.drawText(label,left+icon+gap,cy-(fm.ascent+fm.descent)/2,ink);
+   c.save();c.translate(left,cy-icon/2);c.scale(icon/24,icon/24);Path path=new Path();
+   if(telegram){path.moveTo(1,10);path.lineTo(23,1);path.lineTo(18.5f,23);path.lineTo(11.5f,17);path.lineTo(7,21);path.lineTo(8,13.5f);path.lineTo(18,6);path.lineTo(5.5f,12);path.close();c.drawPath(path,ink);}
+   else{ink.setStyle(Paint.Style.STROKE);ink.setStrokeWidth(2);ink.setStrokeCap(Paint.Cap.ROUND);ink.setStrokeJoin(Paint.Join.ROUND);c.drawArc(new RectF(2.5f,2.5f,21.5f,21.5f),190,150,false,ink);c.drawArc(new RectF(2.5f,2.5f,21.5f,21.5f),10,150,false,ink);path.moveTo(21.5f,2);path.lineTo(21.5f,8);path.lineTo(15.5f,8);path.moveTo(2.5f,22);path.lineTo(2.5f,16);path.lineTo(8.5f,16);c.drawPath(path,ink);}
+   c.restore();c.restore();
+  }
   public CharSequence getAccessibilityClassName(){return "android.widget.Button";}
  }
- final class ReferenceUpdateButton extends View{
-  final Bitmap image=BitmapFactory.decodeResource(getResources(),R.drawable.updates_reference);final Rect source=new Rect(0,14,396,65);final Paint paint=new Paint(3);
-  ReferenceUpdateButton(){super(MainActivity.this);}
-  protected void onDraw(Canvas c){super.onDraw(c);float h=Math.min(getHeight(),getWidth()*source.height()/(float)source.width());RectF dst=new RectF(0,(getHeight()-h)/2,getWidth(),(getHeight()+h)/2);c.drawBitmap(image,source,dst,paint);}
-  public CharSequence getAccessibilityClassName(){return "android.widget.Button";}
+ final class ReferenceTelegramButton extends SharpReferenceButton{
+  ReferenceTelegramButton(){super(R.drawable.telegram_reference,39,414,65,"Подключить в Telegram",true);}
+ }
+ final class ReferenceUpdateButton extends SharpReferenceButton{
+  ReferenceUpdateButton(){super(R.drawable.updates_reference,14,396,51,"Проверить обновления",false);}
  }
  final class Glyph extends View{
   final int kind,color;final Paint p=new Paint(3);Glyph(int k,int color){super(MainActivity.this);kind=k;this.color=color;setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);}
