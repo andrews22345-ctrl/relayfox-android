@@ -1,6 +1,6 @@
 {
-  "versionName": "0.4.3",
-  "versionCode": 9,
-  "sha256": "8d54a61870535d55236e4b878c5f722444737a84da13906435c84b40554512be",
-  "apkUrl": "https://raw.githubusercontent.com/andrews22345-ctrl/relayfox-android/main/releases/v0.4.3/RelayFox-0.4.3.apk"
+  "sha256": "44f0f56499c8afb31a936e91b89dfcefb80575308c94d6c347baf4c6e794fae0",
+  "versionName": "0.4.5",
+  "apkUrl": "https://raw.githubusercontent.com/andrews22345-ctrl/relayfox-android/main/releases/v0.4.5/RelayFox-0.4.5.apk",
+  "versionCode": 11
 }

@@ -26,7 +26,7 @@ public final class MainActivity extends Activity {
  void raised(View v,boolean green,int radius){
   GradientDrawable face=shape(0xff303c47,0xff1a252f,radius,0xff4a5b68);
   v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x285ce6cb),face,shape(WHITE,WHITE,radius,0)));v.setElevation(dp(4));tactile(v);
- } View action(String title,int icon,boolean green,View.OnClickListener click){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER);row.setPadding(dp(10),dp(7),dp(10),dp(7));row.addView(new Glyph(icon,MINT),new LinearLayout.LayoutParams(dp(25),dp(25)));TextView label=text(title,17,green?WHITE:MINT,true);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);lp.leftMargin=dp(10);row.addView(label,lp);raised(row,green,16);row.setClickable(true);row.setFocusable(true);row.setContentDescription(title);row.setOnClickListener(click);row.setMinimumHeight(dp(48));return row;}
+ } View action(String title,int icon,boolean green,View.OnClickListener click){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER);row.setPadding(dp(10),dp(7),dp(10),dp(7));row.addView(new Glyph(icon,MINT),new LinearLayout.LayoutParams(dp(25),dp(25)));TextView label=text(title,17,icon==2?MINT:(green?WHITE:MINT),true);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);lp.leftMargin=dp(10);row.addView(label,lp);raised(row,green,16);row.setClickable(true);row.setFocusable(true);row.setContentDescription(title);row.setOnClickListener(click);row.setMinimumHeight(dp(48));return row;}
  void divider(LinearLayout p){View v=new View(this);v.setBackgroundColor(0xff3b4a57);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(1));lp.topMargin=dp(8);lp.bottomMargin=dp(8);p.addView(v,lp);}
  TextView updateRow(LinearLayout parent,String title,int icon,String badge){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setMinimumHeight(dp(50));row.addView(new Glyph(icon,0xffbecad3),new LinearLayout.LayoutParams(dp(26),dp(26)));LinearLayout labels=column();LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.leftMargin=dp(14);row.addView(labels,lp);labels.addView(text(title,17,WHITE,true));space(labels,5);TextView value=text("Проверка…",14,MUTED,false);labels.addView(value);if(!badge.isEmpty()){TextView b=text(badge,14,MUTED,false);b.setPadding(dp(6),0,0,0);row.addView(b);}parent.addView(row,new LinearLayout.LayoutParams(-1,-2));return value;}
  public void onCreate(Bundle state){
@@ -34,8 +34,8 @@ public final class MainActivity extends Activity {
   ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);scroll.setBackgroundColor(BG);LinearLayout layout=column();layout.setPadding(dp(16),dp(12),dp(16),dp(8));scroll.addView(layout,new ScrollView.LayoutParams(-1,-1));layout.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(dp(16),dp(12)+i.getSystemWindowInsetTop(),dp(16),dp(8)+i.getSystemWindowInsetBottom());return i.consumeSystemWindowInsets();});
   LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);header.addView(new Glyph(0,0xffff8426),new LinearLayout.LayoutParams(dp(36),dp(36)));TextView brand=text("RelayFox",28,WHITE,true);LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(0,-2,1);bp.leftMargin=dp(9);header.addView(brand,bp);layout.addView(header,new LinearLayout.LayoutParams(-1,dp(48)));
   flex(layout,12);LinearLayout stateRow=new LinearLayout(this);stateRow.setGravity(Gravity.CENTER);dot=text("●",20,MINT,false);stateRow.addView(dot);status=text("Прокси выключен",22,WHITE,true);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-2,-2);sp.leftMargin=dp(12);stateRow.addView(status,sp);layout.addView(stateRow,new LinearLayout.LayoutParams(-1,-2));space(layout,8);
-  FrameLayout hero=new FrameLayout(this);power=new ImageView(this);power.setImageDrawable(new CircularPowerSurface());power.setScaleType(ImageView.ScaleType.FIT_CENTER);power.setClickable(true);power.setFocusable(true);tactile(power);power.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);if(ProxyService.running)stopService(new Intent(this,ProxyService.class));else startProxy();timer.postDelayed(()->updateState(),250);});hero.addView(power,new FrameLayout.LayoutParams(dp(220),dp(220),Gravity.CENTER));layout.addView(hero,new LinearLayout.LayoutParams(-1,dp(220)));flex(layout,8);
-  layout.addView(action("Подключить в Telegram",2,true,v->openTelegram()),new LinearLayout.LayoutParams(-1,dp(58)));space(layout,18);
+  FrameLayout hero=new FrameLayout(this);power=new ImageView(this);power.setImageDrawable(new CircularPowerSurface());power.setScaleType(ImageView.ScaleType.FIT_CENTER);power.setClickable(true);power.setFocusable(true);tactile(power);power.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);if(ProxyService.running)stopService(new Intent(this,ProxyService.class));else startProxy();timer.postDelayed(()->updateState(),250);});hero.addView(power,new FrameLayout.LayoutParams(dp(276),dp(276),Gravity.CENTER));layout.addView(hero,new LinearLayout.LayoutParams(-1,dp(276)));flex(layout,8);
+  View telegramButton=new ReferenceTelegramButton();telegramButton.setContentDescription("Подключить в Telegram");telegramButton.setClickable(true);telegramButton.setFocusable(true);tactile(telegramButton);telegramButton.setOnClickListener(v->openTelegram());layout.addView(telegramButton,new LinearLayout.LayoutParams(-1,dp(58)));space(layout,18);
   LinearLayout card=column();card.setPadding(dp(16),dp(14),dp(16),dp(10));card.setBackground(shape(0xff1b252f,0xff17212a,17,0xff435463));card.addView(text("Обновления",22,WHITE,true));space(card,12);domainStatus=updateRow(card,"Адреса серверов",3,"");divider(card);appStatus=updateRow(card,"Приложение",4,version());divider(card);View updateButton=new ReferenceUpdateButton();updateButton.setContentDescription("Проверить обновления");updateButton.setClickable(true);updateButton.setFocusable(true);tactile(updateButton);updateButton.setOnClickListener(v->{refreshDomains();AppUpdates.check(this,true);});card.addView(updateButton,new LinearLayout.LayoutParams(-1,dp(48)));installUpdate=action("Установить обновление",4,true,v->AppUpdates.download(this));LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(-1,dp(52));ip.topMargin=dp(12);card.addView(installUpdate,ip);installUpdate.setVisibility(View.GONE);layout.addView(card,new LinearLayout.LayoutParams(-1,-2));flex(layout,8);TextView footer=text("RelayFox · "+version(),12,MUTED,false);footer.setGravity(Gravity.CENTER);layout.addView(footer,new LinearLayout.LayoutParams(-1,dp(20)));setContentView(scroll);updateState();
   if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},1);
  }
@@ -56,6 +56,14 @@ public final class MainActivity extends Activity {
   public void draw(Canvas c){Rect b=getBounds();float side=Math.min(b.width(),b.height())*.88f,cx=b.exactCenterX(),cy=b.exactCenterY();RectF target=new RectF(cx-side/2,cy-side/2,cx+side/2,cy+side/2);Path circle=new Path();circle.addCircle(cx,cy,side/2,Path.Direction.CW);c.save();c.clipPath(circle);c.drawBitmap(image,source,target,paint);c.restore();}
   public void setAlpha(int a){paint.setAlpha(a);invalidateSelf();}public void setColorFilter(ColorFilter f){paint.setColorFilter(f);invalidateSelf();}public int getOpacity(){return PixelFormat.TRANSLUCENT;}
  }
+ final class ReferenceTelegramButton extends View{
+  final Bitmap image=BitmapFactory.decodeResource(getResources(),R.drawable.telegram_reference);
+  // Use the approved artwork directly, keeping its aspect ratio and original lettering.
+  final Rect source=new Rect(0,39,414,104);final Paint paint=new Paint(3);
+  ReferenceTelegramButton(){super(MainActivity.this);}
+  protected void onDraw(Canvas c){super.onDraw(c);float scale=Math.min(getWidth()/(float)source.width(),getHeight()/(float)source.height()),w=source.width()*scale,h=source.height()*scale;RectF dst=new RectF((getWidth()-w)/2,(getHeight()-h)/2,(getWidth()+w)/2,(getHeight()+h)/2);c.drawBitmap(image,source,dst,paint);}
+  public CharSequence getAccessibilityClassName(){return "android.widget.Button";}
+ }
  final class ReferenceUpdateButton extends View{
   final Bitmap image=BitmapFactory.decodeResource(getResources(),R.drawable.updates_reference);final Rect source=new Rect(0,14,396,65);final Paint paint=new Paint(3);
   ReferenceUpdateButton(){super(MainActivity.this);}
@@ -74,6 +82,8 @@ public final class MainActivity extends Activity {
   }
  }
 }
+
+
 
 
 
