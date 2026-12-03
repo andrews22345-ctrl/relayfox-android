@@ -2,7 +2,7 @@
 
 Локальный SOCKS5-прокси для Telegram на Android 8.0+. Работает независимо от Windows-программы. Домен, аккаунт Cloudflare и аренда сервера для автоматического режима не требуются.
 
-[Скачать Tg-proxy 0.4.7](https://raw.githubusercontent.com/andrews22345-ctrl/relayfox-android/main/releases/v0.4.7/Tg-proxy-0.4.7.apk)
+[Скачать Tg-proxy 0.4.8](https://raw.githubusercontent.com/andrews22345-ctrl/relayfox-android/main/releases/v0.4.8/Tg-proxy-0.4.8.apk)
 
 ## Запуск
 
@@ -52,6 +52,7 @@ Windows PowerShell 7, JDK 17, Android build-tools 35, platform android-35. Ск�
 [Публичный список адресов](https://github.com/Flowseal/tg-ws-proxy/blob/main/.github/cfproxy-domains.txt), [транспорт MTProto](https://core.telegram.org/mtproto/mtproto-transports).
 
 GPL-3.0-or-later, полный текст в LICENSE.
+
 
 
 
