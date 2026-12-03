@@ -6,7 +6,7 @@ $feed='https://raw.githubusercontent.com/'+$Repository+'/main/update.json'
 [xml]$manifest=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'AndroidManifest.xml') -Raw
 $version=$manifest.manifest.GetAttribute('versionName','http://schemas.android.com/apk/res/android')
 $code=[int]$manifest.manifest.GetAttribute('versionCode','http://schemas.android.com/apk/res/android')
-$name='RelayFox-'+$version+'.apk'
+$name='Tg-proxy-'+$version+'.apk'
 $apk=Join-Path $PSScriptRoot ('..\'+$name)
 $release=Join-Path $PSScriptRoot '..\github-release'
 New-Item -ItemType Directory -Force -Path $release | Out-Null
@@ -16,4 +16,5 @@ $info | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $release 'update.js
 Compress-Archive -Path (Join-Path $PSScriptRoot '*') -DestinationPath (Join-Path $release ('source-'+$version+'.zip')) -Force
 Write-Output 'Local release prepared. No files have been published to GitHub.'
 Write-Output $release
+
 

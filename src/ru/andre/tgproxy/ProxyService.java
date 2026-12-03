@@ -12,7 +12,7 @@ public final class ProxyService extends Service {
     private Notification notification(String text) {
         PendingIntent open=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         PendingIntent stop=PendingIntent.getService(this,1,new Intent(this,ProxyService.class).setAction("STOP"),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-        return new Notification.Builder(this,"proxy").setSmallIcon(R.drawable.icon).setContentTitle("RelayFox").setContentText(text).setContentIntent(open).setOngoing(true).addAction(new Notification.Action.Builder(null,"Выключить",stop).build()).build();
+        return new Notification.Builder(this,"proxy").setSmallIcon(R.drawable.icon).setContentTitle("Tg-proxy").setContentText(text).setContentIntent(open).setOngoing(true).addAction(new Notification.Action.Builder(null,"Выключить",stop).build()).build();
     }
     public int onStartCommand(Intent intent,int flags,int startId) {
         if(intent!=null && "STOP".equals(intent.getAction())) { stopSelf(); return START_NOT_STICKY; }
@@ -41,4 +41,5 @@ public final class ProxyService extends Service {
         super.onDestroy();
     }
 }
+
 

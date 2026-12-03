@@ -1,6 +1,6 @@
 {
-  "sha256": "44f0f56499c8afb31a936e91b89dfcefb80575308c94d6c347baf4c6e794fae0",
-  "versionName": "0.4.5",
-  "apkUrl": "https://raw.githubusercontent.com/andrews22345-ctrl/relayfox-android/main/releases/v0.4.5/RelayFox-0.4.5.apk",
-  "versionCode": 11
+  "versionName": "0.4.6",
+  "apkUrl": "https://raw.githubusercontent.com/andrews22345-ctrl/relayfox-android/main/releases/v0.4.6/Tg-proxy-0.4.6.apk",
+  "versionCode": 12,
+  "sha256": "8db40f4856836d95e1c9cab5a1324b3835cd1310b7d858f24bc1fe429b1a46fc"
 }

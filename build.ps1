@@ -44,9 +44,10 @@ if (!(Test-Path -LiteralPath $keyPath)) {
 try {
   [xml]$manifest=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'AndroidManifest.xml') -Raw
   $version=$manifest.manifest.GetAttribute('versionName','http://schemas.android.com/apk/res/android')
-  $outputApk = Join-Path $PSScriptRoot ('..\RelayFox-'+$version+'.apk')
+  $outputApk = Join-Path $PSScriptRoot ('..\Tg-proxy-'+$version+'.apk')
   Invoke-Checked (Join-Path $jdk 'java.exe') @('-jar',(Join-Path $buildTools 'lib\apksigner.jar'),'sign','--ks',$keyPath,'--ks-key-alias','personal','--ks-pass','env:TG_SIGNING_PASSWORD','--key-pass','env:TG_SIGNING_PASSWORD','--out',$outputApk,(Join-Path $buildPath 'aligned.apk'))
   Invoke-Checked (Join-Path $jdk 'java.exe') @('-jar',(Join-Path $buildTools 'lib\apksigner.jar'),'verify','--verbose',$outputApk)
   Write-Output "Built: $outputApk"
 } finally { Remove-Item Env:\TG_SIGNING_PASSWORD -ErrorAction SilentlyContinue }
+
 
