@@ -1,0 +1,1 @@
+package ru.andre.tgproxy; final class UpdateConfig { static final String FEED = "https://raw.githubusercontent.com/andrews22345-ctrl/relayfox-android/main/update.json"; }
