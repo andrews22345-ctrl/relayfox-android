@@ -32,7 +32,7 @@ public final class MainActivity extends Activity {
  public void onCreate(Bundle state){
   super.onCreate(state);DomainUpdates.load(new java.io.File(getFilesDir(),"cf-domains-v1.txt"));getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);getWindow().getDecorView().setSystemUiVisibility(0);if(Build.VERSION.SDK_INT>=29){getWindow().setStatusBarContrastEnforced(false);getWindow().setNavigationBarContrastEnforced(false);}
   ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);scroll.setBackgroundColor(BG);LinearLayout layout=column();layout.setPadding(dp(16),dp(12),dp(16),dp(8));scroll.addView(layout,new ScrollView.LayoutParams(-1,-1));layout.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(dp(16),dp(12)+i.getSystemWindowInsetTop(),dp(16),dp(8)+i.getSystemWindowInsetBottom());return i.consumeSystemWindowInsets();});
-  LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);ImageView appIcon=new ImageView(this);appIcon.setImageResource(R.drawable.icon);appIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);header.addView(appIcon,new LinearLayout.LayoutParams(dp(36),dp(36)));TextView brand=text("Tg-proxy",28,WHITE,true);LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(0,-2,1);bp.leftMargin=dp(9);header.addView(brand,bp);layout.addView(header,new LinearLayout.LayoutParams(-1,dp(48)));
+  LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);TextView brand=text("Tg-proxy",28,WHITE,true);LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(0,-2,1);header.addView(brand,bp);layout.addView(header,new LinearLayout.LayoutParams(-1,dp(48)));
   flex(layout,12);LinearLayout stateRow=new LinearLayout(this);stateRow.setGravity(Gravity.CENTER);dot=text("●",20,MINT,false);stateRow.addView(dot);status=text("Прокси выключен",22,WHITE,true);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-2,-2);sp.leftMargin=dp(12);stateRow.addView(status,sp);layout.addView(stateRow,new LinearLayout.LayoutParams(-1,-2));space(layout,8);
   FrameLayout hero=new FrameLayout(this);power=new ImageView(this);power.setImageDrawable(new CircularPowerSurface());power.setScaleType(ImageView.ScaleType.FIT_CENTER);power.setClickable(true);power.setFocusable(true);tactile(power);power.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);if(ProxyService.running)stopService(new Intent(this,ProxyService.class));else startProxy();timer.postDelayed(()->updateState(),250);});hero.addView(power,new FrameLayout.LayoutParams(dp(276),dp(276),Gravity.CENTER));layout.addView(hero,new LinearLayout.LayoutParams(-1,dp(276)));flex(layout,8);
   View telegramButton=new ReferenceTelegramButton();telegramButton.setContentDescription("Подключить в Telegram");telegramButton.setClickable(true);telegramButton.setFocusable(true);tactile(telegramButton);telegramButton.setOnClickListener(v->openTelegram());layout.addView(telegramButton,new LinearLayout.LayoutParams(-1,dp(58)));space(layout,18);
@@ -82,6 +82,7 @@ public final class MainActivity extends Activity {
   }
  }
 }
+
 
 
 
